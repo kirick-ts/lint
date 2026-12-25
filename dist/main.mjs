@@ -2,7 +2,7 @@
 import fs from "node:fs/promises";
 import nodePath from "node:path";
 import { spawn } from "node:child_process";
-//#region src/utils.ts
+// src/utils.ts
 const PATH = nodePath.join(import.meta.dirname, "..");
 /**
 * Check if a file exists at the given path.
@@ -24,8 +24,7 @@ async function isFileExists(path) {
 async function writeJson(path, data) {
 	await fs.writeFile(path, JSON.stringify(data, null, "	"), "utf8");
 }
-//#endregion
-//#region src/create/biome.ts
+// src/create/biome.ts
 async function createBiomeConfig(dir) {
 	const biome_lint_path = nodePath.join(PATH, "biome.json");
 	const biome_project_path = nodePath.join(dir, "biome.json");
@@ -43,8 +42,7 @@ async function readBiomeJson(path) {
 	if (!await isFileExists(path)) return null;
 	return JSON.parse(await fs.readFile(path, "utf8"));
 }
-//#endregion
-//#region src/create/eslint.ts
+// src/create/eslint.ts
 async function createEslintConfig(dir) {
 	const path = nodePath.join(dir, "eslint.config.js");
 	if (await isFileExists(path)) {
@@ -58,26 +56,32 @@ async function createEslintConfig(dir) {
 		"export default defineConfig(eslint);"
 	].join("\n"), "utf8");
 }
-//#endregion
-//#region src/create/oxlint.ts
-async function createOxlintConfig(dir) {
-	if (await isFileExists(nodePath.join(dir, "oxlint.config.ts")) !== true) await fs.writeFile(nodePath.join(dir, "oxlint.config.ts"), [
-		`import { plugins, rules } from '@kirick/lint/oxlint';`,
+// src/create/oxlint.ts
+function renderConfig(fields) {
+	return [
+		`import { ${fields.join(", ")} } from '@kirick/lint/oxlint';`,
 		`import { defineConfig } from 'oxlint';`,
 		"",
 		"export default defineConfig({",
-		"	plugins,",
-		"	rules,",
+		...fields.map((field) => `\t${field},`),
 		`\tignorePatterns: ['dist'],`,
 		"});"
-	].join("\n"), "utf8");
+	].join("\n");
+}
+async function createOxlintConfig(dir) {
+	const path = nodePath.join(dir, "oxlint.config.ts");
+	const current = await isFileExists(path) ? await fs.readFile(path, "utf8") : null;
+	if (current === null || current.trimEnd().replaceAll("\r\n", "\n") === renderConfig(["plugins", "rules"])) await fs.writeFile(path, renderConfig([
+		"plugins",
+		"rules",
+		"overrides"
+	]), "utf8");
 	{
 		const old_config_path = nodePath.join(dir, ".oxlintrc.json");
 		if (await isFileExists(old_config_path)) await fs.rename(old_config_path, nodePath.join(dir, "_MIGRATE_OLD_oxlintrc.json"));
 	}
 }
-//#endregion
-//#region src/create/tsconfig.ts
+// src/create/tsconfig.ts
 const TSCONFIG_INCLUDE = ["src/"];
 const TSCONFIG_EXCLUDE = ["dist/", "node_modules/"];
 async function createTsConfig(dir) {
@@ -110,8 +114,7 @@ async function readTsconfigJson(path) {
 async function writeTsconfigJson(path, data) {
 	await fs.writeFile(path, JSON.stringify(data, null, "	"), "utf8");
 }
-//#endregion
-//#region src/package-json.ts
+// src/package-json.ts
 async function readPackageJson(dir) {
 	const package_json_path = nodePath.join(dir, "package.json");
 	try {
@@ -134,8 +137,7 @@ function sortObjectKeys(obj) {
 	for (const key of keys) object_sorted[key] = obj[key];
 	return object_sorted;
 }
-//#endregion
-//#region src/shell.ts
+// src/shell.ts
 function shell(comamnd, ...args) {
 	return new Promise((resolve) => {
 		spawn(comamnd, args, { stdio: [
@@ -147,8 +149,7 @@ function shell(comamnd, ...args) {
 		});
 	});
 }
-//#endregion
-//#region src/main.ts
+// src/main.ts
 const PWD = process.cwd();
 const DIR_LIB = nodePath.join(import.meta.dirname, "..");
 const [package_json, package_json_lint] = await Promise.all([readPackageJson(PWD), readPackageJson(DIR_LIB)]);
@@ -178,5 +179,4 @@ console.log("To check files formatting, run:");
 console.log("  bunx biome format");
 console.log("To fix files formatting, run:");
 console.log("  bunx biome format --write");
-//#endregion
 export {};

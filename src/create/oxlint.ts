@@ -4,21 +4,33 @@ import fs from 'node:fs/promises';
 import nodePath from 'node:path';
 import { isFileExists } from '../utils.js';
 
+function renderConfig(fields: string[]) {
+	return [
+		`import { ${fields.join(', ')} } from '@kirick/lint/oxlint';`,
+		`import { defineConfig } from 'oxlint';`,
+		'',
+		'export default defineConfig({',
+		...fields.map((field) => `\t${field},`),
+		`\tignorePatterns: ['dist'],`,
+		'});',
+	].join('\n');
+}
+
 export async function createOxlintConfig(dir: string) {
 	const path = nodePath.join(dir, 'oxlint.config.ts');
-	if ((await isFileExists(path)) !== true) {
+	const current = (await isFileExists(path))
+		? await fs.readFile(path, 'utf8')
+		: null;
+
+	// Only upgrade an existing config if it still matches the previous template.
+	if (
+		current === null
+		|| current.trimEnd().replaceAll('\r\n', '\n')
+			=== renderConfig(['plugins', 'rules'])
+	) {
 		await fs.writeFile(
-			nodePath.join(dir, 'oxlint.config.ts'),
-			[
-				`import { plugins, rules } from '@kirick/lint/oxlint';`,
-				`import { defineConfig } from 'oxlint';`,
-				'',
-				'export default defineConfig({',
-				'\tplugins,',
-				'\trules,',
-				`\tignorePatterns: ['dist'],`,
-				'});',
-			].join('\n'),
+			path,
+			renderConfig(['plugins', 'rules', 'overrides']),
 			'utf8',
 		);
 	}

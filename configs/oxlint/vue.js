@@ -3,6 +3,8 @@ export const oxlintVueRules = {
 	// Assume that entire Vue ruleset is broken in oxlint — at least, vue/return-in-computed-property does not work.
 	// ----------
 	'vue/component-definition-name-casing': ['warn', 'kebab-case'],
+	'vue/define-emits-declaration': ['error', 'type-based'],
+	'vue/next-tick-style': ['error', 'promise'],
 	'vue/no-arrow-functions-in-watch': 'error',
 	'vue/no-async-in-computed-properties': 'error',
 	'vue/no-computed-properties-in-data': 'error',
@@ -30,8 +32,8 @@ export const oxlintVueRules = {
 	'vue/require-default-prop': 'error',
 	'vue/require-prop-type-constructor': 'error',
 	'vue/require-prop-types': 'error',
-	'vue/require-slots-as-functions': 'error',
 	'vue/require-render-return': 'error',
+	'vue/require-slots-as-functions': 'error',
 	'vue/return-in-computed-property': 'off', // Reason: if we dont return from a computed property, we have `void`. If we dont want `void`, we patch types.
 	'vue/return-in-emits-validator': 'error',
 	'vue/valid-define-emits': 'error',

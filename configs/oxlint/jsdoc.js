@@ -17,4 +17,5 @@ export const oxlintJsdocRules = {
 	'jsdoc/require-returns-type': 'off', // Reason: types are defined in typescript code
 	'jsdoc/require-throws-type': 'error',
 	'jsdoc/require-yields': 'warn', // Reason: I keep this rule on, because yields are rarely used and maybe they need to be documented?
+	'jsdoc/require-yields-type': 'off', // Reason: types are defined in typescript code
 };

@@ -5,12 +5,12 @@ on:
     branches:
       - main
       - beta
-      - 'dev-*'
+      - "dev-*"
   pull_request:
     branches:
       - main
       - beta
-      - 'dev-*'
+      - "dev-*"
 
 permissions:
   contents: read

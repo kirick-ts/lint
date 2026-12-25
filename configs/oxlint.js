@@ -32,3 +32,15 @@ export const rules = {
 	...oxlintUnicornRules,
 	...oxlintVueRules,
 };
+
+/** @type {import('oxlint').OxlintOverride[]} */
+export const overrides = [
+	{
+		files: ['**/*.{js,mjs,cjs}'],
+		rules: {
+			'jsdoc/require-param-type': 'warn',
+			'jsdoc/require-returns-type': 'warn',
+			'jsdoc/require-yields-type': 'warn',
+		},
+	},
+];

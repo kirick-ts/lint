@@ -23,7 +23,6 @@ export const configJsdoc = [
 			'jsdoc/no-types': 'warn',
 			// 'jsdoc/require-param-type': 'off',
 			// 'jsdoc/require-returns-type': 'off',
-			'jsdoc/require-yields-type': 'off',
 		},
 	},
 	// exceptions

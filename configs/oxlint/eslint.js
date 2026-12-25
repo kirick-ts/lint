@@ -29,7 +29,7 @@ export const oxlintEslintRules = {
 	'eslint/eqeqeq': ['error', 'always'],
 	'eslint/for-direction': 'error',
 	'eslint/func-name-matching': ['error', { considerPropertyDescriptor: true }],
-	// 'eslint/func-names': ['error', 'as-needed'], // bugged in oxlint: triggers on typescript overloads
+	'eslint/func-names': ['error', 'never'],
 	'eslint/func-style': ['error', 'declaration'],
 	'eslint/getter-return': ['error', { allowImplicit: false }],
 	'eslint/grouped-accessor-pairs': ['error', 'getBeforeSet'],
@@ -80,7 +80,7 @@ export const oxlintEslintRules = {
 	'eslint/no-debugger': 'error',
 	'eslint/no-delete-var': 'error',
 	'eslint/no-div-regex': 'off', // WHY: too strict
-	'eslint/no-dupe-class-members': 'off', // WHY: handled by typescript
+	'eslint/no-dupe-class-members': 'error',
 	'eslint/no-dupe-else-if': 'error',
 	'eslint/no-dupe-keys': 'off', // WHY: handled by typescript
 	'eslint/no-duplicate-case': 'error',
@@ -102,7 +102,7 @@ export const oxlintEslintRules = {
 	'eslint/no-func-assign': 'off', // WHY: handled by typescript
 	'eslint/no-global-assign': 'error',
 	'eslint/no-implicit-coercion': 'warn', // TODO: change to "error"
-	// 'eslint/no-implicit-globals': 'error', // FIXME: oxlint reports all globals, even in es modules
+	// 'eslint/no-implicit-globals': 'error', // Oxlint flags top-level functions in .js and .ts files without imports or exports.
 	'eslint/no-implied-eval': 'error',
 	'eslint/no-import-assign': 'off', // WHY: handled by typescript
 	'eslint/no-inline-comments': 'off', // WHY: sometimes we need to ose eslint/oxlint comments at the same time; TODO: change to "error"
@@ -183,6 +183,7 @@ export const oxlintEslintRules = {
 	'eslint/no-warning-comments': 'warn',
 	'eslint/no-with': 'error',
 	'eslint/object-shorthand': ['error', 'always'],
+	'eslint/one-var': ['error', 'never'],
 	'eslint/operator-assignment': ['error', 'always'],
 	'eslint/prefer-arrow-callback': 'error',
 	'eslint/prefer-const': [

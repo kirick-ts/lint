@@ -20,7 +20,7 @@ export const configOxlint = [
 			eqeqeq: 'off',
 			'for-direction': 'off',
 			'func-name-matching': 'off',
-			// 'func-names': 'off', // bugged in oxlint
+			'func-names': 'off',
 			'func-style': 'off',
 			'getter-return': 'off',
 			'grouped-accessor-pairs': 'off',
@@ -41,8 +41,8 @@ export const configOxlint = [
 			'no-case-declarations': 'off',
 			'no-class-assign': 'off',
 			'no-compare-neg-zero': 'off',
-			'no-console': 'off',
 			'no-cond-assign': 'off',
+			'no-console': 'off',
 			'no-const-assign': 'off',
 			'no-constant-binary-expression': 'off',
 			'no-constant-condition': 'off',
@@ -50,6 +50,7 @@ export const configOxlint = [
 			'no-control-regex': 'off',
 			'no-debugger': 'off',
 			'no-delete-var': 'off',
+			'no-dupe-class-members': 'off',
 			'no-dupe-else-if': 'off',
 			'no-dupe-keys': 'off',
 			'no-duplicate-case': 'off',
@@ -71,7 +72,7 @@ export const configOxlint = [
 			'no-func-assign': 'off',
 			'no-global-assign': 'off',
 			'no-implicit-coercion': 'off',
-			// 'no-implicit-globals': 'off', // FIXME: oxlint reports all globals, even in es modules
+			// Keep no-implicit-globals in ESLint for modules without imports or exports.
 			'no-implied-eval': 'off',
 			'no-import-assign': 'off',
 			'no-inner-declarations': 'off',
@@ -108,8 +109,8 @@ export const configOxlint = [
 			'no-script-url': 'off',
 			'no-self-assign': 'off',
 			'no-self-compare': 'off',
-			'no-setter-return': 'off',
 			'no-sequences': 'off',
+			'no-setter-return': 'off',
 			'no-shadow': 'off',
 			'no-shadow-restricted-names': 'off',
 			'no-sparse-arrays': 'off',
@@ -143,6 +144,7 @@ export const configOxlint = [
 			'no-warning-comments': 'off',
 			'no-with': 'off',
 			'object-shorthand': 'off',
+			'one-var': 'off',
 			'operator-assignment': 'off',
 			'prefer-arrow-callback': 'off',
 			'prefer-const': 'off',
@@ -192,11 +194,13 @@ export const configOxlint = [
 			'jsdoc/require-returns-description': 'off',
 			'jsdoc/require-throws-type': 'off',
 			'jsdoc/require-yields': 'off',
+			'jsdoc/require-yields-type': 'off',
 		},
 	},
 	// node
 	{
 		rules: {
+			'n/exports-style': 'off',
 			'n/global-require': 'off',
 			'n/handle-callback-err': 'off',
 			'n/no-exports-assign': 'off',
@@ -210,11 +214,11 @@ export const configOxlint = [
 			'promise/always-return': 'off',
 			'promise/catch-or-return': 'off',
 			'promise/no-callback-in-promise': 'off',
+			'promise/no-nesting': 'off',
 			'promise/no-new-statics': 'off',
 			'promise/no-promise-in-callback': 'off',
 			// 'promise/no-return-in-finally': 'off', // nursery in oxlint
 			'promise/no-return-wrap': 'off',
-			'promise/no-nesting': 'off',
 			'promise/param-names': 'off',
 			'promise/valid-params': 'off',
 		},
@@ -361,6 +365,9 @@ export const configOxlint = [
 	{
 		rules: {
 			'vue/component-definition-name-casing': 'off',
+			'vue/define-emits-declaration': 'off',
+			// Keep vue/define-props-declaration in ESLint until Oxlint checks defineModel().
+			'vue/next-tick-style': 'off',
 			'vue/no-arrow-functions-in-watch': 'off',
 			'vue/no-async-in-computed-properties': 'off',
 			'vue/no-computed-properties-in-data': 'off',
@@ -388,8 +395,8 @@ export const configOxlint = [
 			'vue/require-default-prop': 'off',
 			'vue/require-prop-type-constructor': 'off',
 			'vue/require-prop-types': 'off',
-			'vue/require-slots-as-functions': 'off',
 			'vue/require-render-return': 'off',
+			'vue/require-slots-as-functions': 'off',
 			'vue/return-in-computed-property': 'off',
 			'vue/return-in-emits-validator': 'off',
 			'vue/valid-define-emits': 'off',
