@@ -1,7 +1,12 @@
 import { defineConfig } from 'oxlint';
-import { rules } from './configs/oxlint.js';
+import { overrides, plugins, rules } from './configs/oxlint.js';
 
 export default defineConfig({
+	plugins,
 	rules,
-	ignorePatterns: ['dist'],
+	overrides,
+	options: {
+		typeAware: true,
+	},
+	ignorePatterns: ['*.config.ts', '*.config.js', 'dist/'],
 });

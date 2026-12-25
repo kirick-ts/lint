@@ -1,3 +1,4 @@
+import tsParser from 'eslint-parser-oxc';
 import pluginVue from 'eslint-plugin-vue';
 
 export const configVue = [
@@ -6,7 +7,8 @@ export const configVue = [
 		files: ['**/*.vue'],
 		languageOptions: {
 			parserOptions: {
-				parser: '@typescript-eslint/parser',
+				parser: tsParser,
+				lang: 'ts',
 			},
 		},
 		rules: {

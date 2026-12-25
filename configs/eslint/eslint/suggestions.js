@@ -127,12 +127,11 @@ export const configEslintSuggestions = [
 			'no-restricted-globals': [
 				'error',
 				'event',
-				// TODO: Enable this in 2025.
-				// {
-				// 	name: 'Buffer',
-				// 	message:
-				// 		'Use Uint8Array instead. See: https://sindresorhus.com/blog/goodbye-nodejs-buffer',
-				// },
+				{
+					name: 'Buffer',
+					message:
+						'Use Uint8Array instead. See: https://sindresorhus.com/blog/goodbye-nodejs-buffer',
+				},
 				{
 					name: 'atob',
 					message:

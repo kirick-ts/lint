@@ -16,6 +16,22 @@ onexit() {
 
 trap onexit EXIT
 
+# Workspace dependencies may be hoisted to a parent node_modules.
+run_local() {
+    local tool="$1" dir="$PWD"
+    shift
+    while [[ -n "$dir" ]]; do
+        if [[ -x "$dir/node_modules/.bin/$tool" ]]; then
+            "$dir/node_modules/.bin/$tool" "$@"
+            return
+        fi
+        dir="${dir%/*}"
+    done
+
+    printf 'Cannot find %s in project dependencies.\n' "$tool" >&2
+    return 127
+}
+
 timer_start() {
     date +%s%N
 }
@@ -56,45 +72,37 @@ start_all=$(timer_start)
 COLOR_BIOME='96;165;250'
 printf $PREFIX' \033[1;38;2;0;0;0;48;2;'$COLOR_BIOME'm Biome '$COLOR_RESET'\n'
 start_tool=$(timer_start)
-npx biome format
+run_local biome format
 time_biome=$(timer_end "$start_tool")
 echo
 
 COLOR_OXLINT='50;243;233'
 printf $PREFIX' \033[1;38;2;0;0;0;48;2;'$COLOR_OXLINT'm Oxlint '$COLOR_RESET'\n'
 start_tool=$(timer_start)
-npx oxlint
+run_local oxlint
 time_oxlint=$(timer_end "$start_tool")
 echo
 
 COLOR_ESLINT='57;32;176'
 printf $PREFIX' \033[1;38;2;255;255;255;48;2;'$COLOR_ESLINT'm ESLint '$COLOR_RESET'\n'
 start_tool=$(timer_start)
-npx eslint .
+run_local eslint .
 time_eslint=$(timer_end "$start_tool")
 echo
 
 COLOR_TYPESCRIPT='49;120;198'
-if npm ls vue-tsc --depth=0 >/dev/null 2>&1; then
-    tsc_bin='vue-tsc'
-else
-    tsc_bin='tsc'
-fi
 shopt -s nullglob
 start_tool=$(timer_start)
 for tsconfig in tsconfig.json tsconfig.*.json; do
     [ -f "$tsconfig" ] || continue
 
     printf $PREFIX' \033[1;38;2;255;255;255;48;2;'$COLOR_TYPESCRIPT'm TypeScript '$COLOR_RESET''
-    if [ "$tsc_bin" = 'vue-tsc' ]; then
-        printf ' + \033[1;38;2;255;255;255;48;2;66;208;144m Vue '$COLOR_RESET''
-    fi
     if [ "$tsconfig" != 'tsconfig.json' ]; then
         printf ' %s' "$tsconfig"
     fi
     echo
 
-    npx "$tsc_bin" -p "$tsconfig"
+    run_local tsc --runExternalCode -p "$tsconfig"
     echo
 done
 time_typescript=$(timer_end "$start_tool")

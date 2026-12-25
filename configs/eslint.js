@@ -1,5 +1,6 @@
 // @ts-check
 
+import tsParser from 'eslint-parser-oxc';
 import { configEslintProblems } from './eslint/eslint/problems.js';
 import { configEslintSuggestions } from './eslint/eslint/suggestions.js';
 import { configJsdoc } from './eslint/jsdoc.js';
@@ -7,7 +8,6 @@ import { configNode } from './eslint/node.js';
 import { configOxlint } from './eslint/oxlint.js';
 import { configPromise } from './eslint/promise.js';
 import { configStylistic } from './eslint/stylistic.js';
-import { configTsEslint } from './eslint/tseslint.js';
 import { configUnicorn } from './eslint/unicorn.js';
 import { configVue } from './eslint/vue.js';
 
@@ -38,10 +38,9 @@ export const eslint = [
 		},
 	},
 	{
-		files: ['**/*.ts'],
+		files: ['**/*.{,m,c}ts'],
 		rules: {
 			'max-params': 'off',
-			'no-dupe-class-members': 'off',
 			'no-invalid-this': 'off',
 			'no-redeclare': 'off',
 		},
@@ -58,7 +57,10 @@ export const eslint = [
 	...configNode,
 	...configPromise,
 	...configStylistic,
-	...configTsEslint,
+	{
+		files: ['**/*.{ts,mts,cts,tsx}'],
+		languageOptions: { parser: tsParser },
+	},
 	...configUnicorn,
 	...configVue,
 	// disable rules that oxlint supports

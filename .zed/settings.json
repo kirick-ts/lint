@@ -1,6 +1,12 @@
 {
 	"languages": {
 		"JavaScript": {
+			"language_servers": [
+				"typescript-ls",
+				"!vtsls",
+				"!typescript-language-server",
+				"..."
+			],
 			"format_on_save": "on",
 			"formatter": [
 				{ "language_server": { "name": "biome" } },
@@ -9,6 +15,12 @@
 			]
 		},
 		"TypeScript": {
+			"language_servers": [
+				"typescript-ls",
+				"!vtsls",
+				"!typescript-language-server",
+				"..."
+			],
 			"format_on_save": "on",
 			"formatter": [
 				{ "language_server": { "name": "biome" } },
@@ -17,6 +29,12 @@
 			]
 		},
 		"TSX": {
+			"language_servers": [
+				"typescript-ls",
+				"!vtsls",
+				"!typescript-language-server",
+				"..."
+			],
 			"format_on_save": "on",
 			"formatter": [
 				{ "language_server": { "name": "biome" } },
@@ -32,7 +50,19 @@
 			"format_on_save": "on",
 			"formatter": [{ "language_server": { "name": "biome" } }]
 		},
+		"YAML": {
+			"format_on_save": "on",
+			"formatter": [{ "language_server": { "name": "biome" } }]
+		},
+		"Markdown": {
+			"format_on_save": "on",
+			"formatter": [{ "language_server": { "name": "biome" } }]
+		},
 		"CSS": {
+			"format_on_save": "on",
+			"formatter": [{ "language_server": { "name": "biome" } }]
+		},
+		"SCSS": {
 			"format_on_save": "on",
 			"formatter": [{ "language_server": { "name": "biome" } }]
 		},
@@ -51,6 +81,17 @@
 				{ "code_action": "source.organizeImports.biome" },
 				{ "code_action": "source.fixAll.biome" }
 			]
+		}
+	},
+	"lsp": {
+		"typescript-ls": {
+			"binary": {
+				"path": "node_modules/.bin/tsc",
+				"arguments": ["--lsp", "--stdio"]
+			},
+			"initialization_options": {
+				"runExternalCode": true
+			}
 		}
 	}
 }
